@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180" role="img" aria-label="이미지 없음">
+  <rect width="240" height="180" fill="#fff3c4"/>
+  <circle cx="120" cy="78" r="34" fill="#f6c445"/>
+  <path d="M96 78h48M120 54v48" stroke="#fff3c4" stroke-width="5" stroke-linecap="round"/>
+  <text x="120" y="146" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#8a7a3d">이미지 없음</text>
+</svg>

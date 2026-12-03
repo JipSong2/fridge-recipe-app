@@ -1,0 +1,14 @@
+# ===== Database (fill in your own values) =====
+db.host=localhost
+db.port=3306
+db.name=fridge_db
+db.user=YOUR_DB_USERNAME
+db.password=YOUR_DB_PASSWORD
+
+# ===== Open API (Food Safety Korea COOKRCP01) =====
+api.key=YOUR_FOODSAFETY_API_KEY (https://www.foodsafetykorea.go.kr/apiMain.do)
+# number of recipes requested per API call (see the API guide for the maximum)
+api.batch-size=1000
+
+# ===== Screen =====
+page.size=10

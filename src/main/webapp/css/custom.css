@@ -1,0 +1,146 @@
+/* Tentative palette (warm yellow + lime green). Final colors will be decided later:
+   change only these variables and the whole site follows. */
+:root {
+  --fr-yellow: #f6c445;
+  --fr-yellow-light: #fff3c4;
+  --fr-green: #8bc34a;
+  --fr-green-dark: #5f8f2a;
+  --fr-bg: #fffdf5;
+  --fr-text: #3d3a2e;
+  --fr-border: #f1e6b8;
+}
+
+body {
+  background-color: var(--fr-bg);
+  color: var(--fr-text);
+}
+
+.fr-navbar {
+  background-color: var(--fr-yellow-light);
+  border-bottom: 3px solid var(--fr-yellow);
+}
+
+.fr-navbar .navbar-brand,
+.fr-navbar .nav-link,
+.fr-navbar .navbar-text {
+  color: var(--fr-text);
+}
+
+.card {
+  border-radius: 0.9rem;
+  border-color: var(--fr-border);
+}
+
+/* Main action button (green). Use together with Bootstrap's .btn */
+.btn-fr {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--fr-green);
+  --bs-btn-border-color: var(--fr-green);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--fr-green-dark);
+  --bs-btn-hover-border-color: var(--fr-green-dark);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--fr-green-dark);
+  --bs-btn-active-border-color: var(--fr-green-dark);
+  --bs-btn-disabled-bg: var(--fr-green);
+  --bs-btn-disabled-border-color: var(--fr-green);
+}
+
+/* ===== Recommendation list ===== */
+.fr-thumb {
+  width: 100%;
+  height: 100%;
+  min-height: 140px;
+  object-fit: cover;
+  border-top-left-radius: 0.9rem;
+  border-bottom-left-radius: 0.9rem;
+  background-color: var(--fr-yellow-light);
+}
+
+/* match rate bar colors */
+.fr-bar-high { background-color: var(--fr-green); }
+.fr-bar-mid  { background-color: var(--fr-yellow); }
+.fr-bar-low  { background-color: #b8b4a2; }
+
+/* page buttons */
+.pagination .page-link { color: var(--fr-text); }
+.pagination .page-item.active .page-link {
+  background-color: var(--fr-green);
+  border-color: var(--fr-green);
+  color: #fff;
+}
+
+/* ===== Detail page ===== */
+.fr-detail-img {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  max-height: 340px;
+  object-fit: cover;
+  border-top-left-radius: 0.9rem;
+  border-bottom-left-radius: 0.9rem;
+  background-color: var(--fr-yellow-light);
+}
+
+/* ingredient chips: owned = green, missing = gray, basic seasoning assumed = dashed outline */
+.fr-chip { font-size: 0.9rem; font-weight: 500; padding: 0.45em 0.8em; margin: 0 0.25rem 0.35rem 0; }
+.fr-chip-own   { background-color: var(--fr-green); color: #fff; }
+.fr-chip-miss  { background-color: #e6e3d6; color: #6b6757; }
+.fr-chip-basic { background-color: transparent; color: #8a7a3d; border: 1px dashed #cdbf7a; }
+
+.fr-raw {
+  white-space: pre-wrap;
+  background-color: #faf6e4;
+  border: 1px solid var(--fr-border);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+}
+
+/* numbered cooking steps: "1단계", "2단계", ... */
+.fr-steps { list-style: none; counter-reset: step; padding-left: 0; }
+.fr-steps li { counter-increment: step; padding: 0.55rem 0 0.55rem 4.2rem; position: relative; border-bottom: 1px solid #f3edcf; }
+.fr-steps li:last-child { border-bottom: 0; }
+.fr-steps li::before {
+  content: counter(step) "단계";
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+  color: var(--fr-green-dark);
+}
+
+/* ===== Favorite buttons ===== */
+.btn-fav-off {
+  background-color: #fffbea;
+  border: 1px solid var(--fr-yellow);
+  color: #8a6d00;
+}
+.btn-fav-off:hover {
+  background-color: var(--fr-yellow-light);
+  border-color: var(--fr-yellow);
+  color: #6b5400;
+}
+.btn-fav-on {
+  background-color: var(--fr-yellow);
+  border: 1px solid var(--fr-yellow);
+  color: var(--fr-text);
+  font-weight: 600;
+}
+.btn-fav-on:hover {
+  background-color: #e8b52c;
+  border-color: #e8b52c;
+  color: var(--fr-text);
+}
+
+/* ===== Dashboard ===== */
+.fr-stat-label { color: #8a7a3d; font-size: 0.85rem; font-weight: 600; }
+.fr-stat-number { font-size: 1.9rem; font-weight: 700; line-height: 1.2; color: var(--fr-text); }
+.fr-stat-unit { font-size: 0.9rem; font-weight: 500; color: #8a7a3d; margin-left: 0.2rem; }
+
+.fr-thumb-top {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-top-left-radius: 0.9rem;
+  border-top-right-radius: 0.9rem;
+  background-color: var(--fr-yellow-light);
+}
