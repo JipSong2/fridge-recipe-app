@@ -55,12 +55,10 @@ public class RecipeDAO {
             pstmt.setString(8, recipe.getManualSteps());
             pstmt.executeUpdate();
         }
-
         try (PreparedStatement pstmt = conn.prepareStatement(DELETE_INGREDIENTS)) {
             pstmt.setInt(1, recipe.getRecipeId());
             pstmt.executeUpdate();
         }
-
         List<RecipeIngredientDTO> ingredients = recipe.getIngredients();
         if (ingredients != null && !ingredients.isEmpty()) {
             try (PreparedStatement pstmt = conn.prepareStatement(INSERT_INGREDIENT)) {
@@ -228,6 +226,20 @@ public class RecipeDAO {
     /** Makes %, _ and \ in a search word ordinary characters for LIKE. */
     private static String escapeLike(String text) {
         return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
+    }
+
+    /** Every distinct ingredient name used by the saved recipes (to check whether a fridge ingredient is known). */
+    public List<String> findDistinctIngredientNames() throws SQLException {
+        String sql = "SELECT DISTINCT ingredient_name FROM recipe_ingredients";
+        List<String> names = new ArrayList<>();
+        try (Connection conn = DBConnection.getConnection();
+                Statement stmt = conn.createStatement();
+                ResultSet rs = stmt.executeQuery(sql)) {
+            while (rs.next()) {
+                names.add(rs.getString(1));
+            }
+        }
+        return names;
     }
 
     /** Number of saved recipes. */

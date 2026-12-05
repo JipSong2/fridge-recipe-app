@@ -84,15 +84,9 @@ public final class ValidationUtil {
      * @param contextPath value of request.getContextPath() (may be empty)
      */
     public static boolean isSafeInternalPath(String path, String contextPath) {
-        if (path == null || path.isEmpty()) {
-            return false;
-        }
-        if (path.indexOf('\r') >= 0 || path.indexOf('\n') >= 0 || path.indexOf('\\') >= 0) {
-            return false;
-        }
-        if (!path.startsWith("/") || path.startsWith("//")) {
-            return false;
-        }
+        if (path == null || path.isEmpty()) return false;
+        if (path.indexOf('\r') >= 0 || path.indexOf('\n') >= 0 || path.indexOf('\\') >= 0)  return false;
+        if (!path.startsWith("/") || path.startsWith("//")) return false;
         String base = (contextPath == null) ? "" : contextPath;
         return path.equals(base) || path.startsWith(base + "/");
     }

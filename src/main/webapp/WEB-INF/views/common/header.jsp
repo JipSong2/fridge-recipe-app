@@ -38,9 +38,10 @@
             <li class="nav-item">
               <%-- Starts the synchronization (POST). It takes a while, so ask first and block double clicks. --%>
               <form method="post" action="${ctx}/sync" class="m-0"
-                    onsubmit="if (!confirm('식약처 레시피 전체를 동기화합니다. 시간이 걸릴 수 있습니다. 진행할까요?')) { return false; }
+                    onsubmit="if (!confirm('식약처 레시피 전체를 동기화합니다. 시간이 걸릴 수 있습니다.\n\n레시피가 이미 있다면 자주 누를 필요는 없어요. 식약처 데이터가 바뀌었을 때만 사용하세요.\n\n진행할까요?')) { return false; }
                               var b = this.querySelector('button'); b.disabled = true; b.textContent = '동기화 중...'; return true;">
-                <button type="submit" class="nav-link border-0 bg-transparent">API 데이터 동기화</button>
+                <button type="submit" class="nav-link border-0 bg-transparent"
+                        title="처음 한 번이면 충분해요. 식약처 데이터가 바뀌었을 때만 다시 누르세요.">API 데이터 동기화</button>
               </form>
             </li>
           </ul>
@@ -67,7 +68,7 @@
 
   <%-- Flash message: shown once. A session message is removed after it is displayed. --%>
   <c:if test="${not empty flashMessage}">
-    <div class="alert alert-${flashType} alert-dismissible fade show" role="alert">
+    <div class="alert alert-${flashType} alert-dismissible fade show fr-flash" role="alert">
       <c:out value="${flashMessage}"/>
       <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="닫기"></button>
     </div>

@@ -152,7 +152,7 @@ class RecommendServiceTest {
     void sortByMatchRateThenFewerMissing() {
         List<RecipeDTO> recipes = List.of(
                 recipe(1, "A", 0, "두부", "대파", "무"),                              // 67 %, 1 missing
-                recipe(2, "B", 0, "두부", "대파", "양파", "무", "감자", "소고기"),        // 50... see below
+                recipe(2, "B", 0, "두부", "대파", "양파", "무", "감자", "소고기"),        // 2/6 = 33 %, 4 missing
                 recipe(3, "C", 0, "두부", "대파"));                                  // 100 %
         // fridge owns 두부, 대파; recipe 2 has 4 missing of 6 (33 %)
         RecommendResultDTO result = RecommendService.recommend(recipes, List.of("두부", "대파"), defaults());

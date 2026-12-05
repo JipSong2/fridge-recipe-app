@@ -77,10 +77,11 @@ public class SyncServlet extends HttpServlet {
                 FlashMessage.success(request, message);
             }
         } catch (IllegalStateException e) {
-            FlashMessage.error(request, e.getMessage());
+            log("API synchronization could not start (check config.properties)", e);
+            FlashMessage.error(request, "동기화 설정에 문제가 있어 실행하지 못했습니다. 관리자에게 문의해 주세요.");
         } catch (IOException | SQLException e) {
             log("API synchronization failed", e);
-            FlashMessage.error(request, "동기화 중 오류가 발생했습니다: " + e.getMessage());
+            FlashMessage.error(request, "동기화 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
         } finally {
             RUNNING.set(false);
         }
@@ -88,36 +89,28 @@ public class SyncServlet extends HttpServlet {
     }
 
     /** Fetches every range from the API and saves each recipe in its own transaction. */
-    private SyncResultDTO synchronize(RecipeApiClient client) throws IOException, SQLException {
+    private SyncResultDTO synchronize(RecipeApiClient client) 
+    		throws IOException, SQLException {
         long startedAt = System.currentTimeMillis();
         SyncResultDTO result = new SyncResultDTO();
         int batchSize = client.getBatchSize();
         int storedBefore = recipeDAO.countAll();
         result.setStoredBefore(storedBefore);
-
-        // One connection for the whole run (opening a connection per recipe would be slow).
         try (Connection conn = DBConnection.getConnection()) {
             conn.setAutoCommit(false);
-
             int total = -1; // unknown until the first answer
             int start = 1;
             while (total < 0 || start <= total) {
                 int end = start + batchSize - 1;
-                if (total >= 0) {
-                    end = Math.min(end, total);
-                }
-
-                // asks again when the answer looks incomplete, and logs every attempt (see Tomcat console)
-                RecipeApiClient.Page page = client.fetchPageWithRetry(start, end, total, storedBefore, this::log);
+                if (total >= 0) end = Math.min(end, total);
+                RecipeApiClient.Page page = client.fetchPageWithRetry(
+                		start, end, total, storedBefore, this::log);
                 if (total < 0) {
                     total = page.totalCount();
                     result.setApiTotal(total);
                 }
-                if (page.incomplete()) {
-                    result.addIncompleteRange();
-                }
+                if (page.incomplete()) result.addIncompleteRange();
                 result.addFailed(page.skippedRows());
-
                 for (RecipeDTO recipe : page.recipes()) {
                     try {
                         recipeDAO.save(conn, recipe);
@@ -127,14 +120,14 @@ public class SyncServlet extends HttpServlet {
                         DBConnection.rollbackQuietly(conn);
                         result.addFailed(1);
                         if (result.getFailed() <= MAX_LOGGED_FAILURES) {
-                            log("Skipped recipe " + recipe.getRecipeId() + " (" + recipe.getName() + "): " + e);
+                            log("Skipped recipe " + recipe.getRecipeId() 
+                            + " (" + recipe.getName() + "): " + e);
                         }
                     }
                 }
                 start = end + 1;
             }
         }
-
         result.setElapsedMillis(System.currentTimeMillis() - startedAt);
         return result;
     }

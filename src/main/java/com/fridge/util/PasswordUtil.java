@@ -35,7 +35,6 @@ public final class PasswordUtil {
             throw new IllegalStateException("SHA-256 is not available", e);
         }
     }
-
     /** Checks a password against the stored salt and hash (constant-time comparison). */
     public static boolean verify(String password, String salt, String expectedHash) {
         if (password == null || salt == null || expectedHash == null) {

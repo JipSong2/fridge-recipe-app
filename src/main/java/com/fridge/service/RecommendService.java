@@ -72,7 +72,6 @@ public final class RecommendService {
         List<String> owned = new ArrayList<>();
         List<String> missing = new ArrayList<>();
         List<String> assumedBasic = new ArrayList<>();
-
         for (RecipeIngredientDTO ingredient : recipe.getIngredients()) {
             if (assumeBasic && ingredient.isBasic()) {
                 assumedBasic.add(ingredient.getName());
@@ -82,7 +81,6 @@ public final class RecommendService {
                 missing.add(ingredient.getName());
             }
         }
-
         int required = owned.size() + missing.size();
         recipe.setRequiredCount(required);
         recipe.setOwnedIngredients(owned);

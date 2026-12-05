@@ -140,6 +140,9 @@ public final class IngredientMatcher {
     }
 
     /** Like {@link #matches} for names that are already canonical (so the fridge names are prepared only once). */
+    
+    
+    
     public static boolean matchesCanonical(String fridge, String recipe) {
         if (fridge.isEmpty() || recipe.isEmpty()) {
             return false;
@@ -156,6 +159,9 @@ public final class IngredientMatcher {
         return isNamePlusPart(recipe, fridge) || isNamePlusPart(fridge, recipe);
     }
 
+    
+    
+    
     /** True if {@code longer} is {@code base} followed by one body-part word ("새우살" = "새우" + "살"). */
     private static boolean isNamePlusPart(String longer, String base) {
         return longer.startsWith(base) && PART_WORDS.contains(longer.substring(base.length()));

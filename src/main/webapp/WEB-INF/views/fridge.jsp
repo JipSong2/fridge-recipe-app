@@ -67,7 +67,8 @@
             <div class="d-flex gap-2">
               <button type="submit" name="action" value="deleteSelected" id="btnDeleteSelected"
                       class="btn btn-sm btn-outline-danger" disabled>선택 삭제</button>
-              <button type="submit" name="action" value="deleteAll" class="btn btn-sm btn-danger">전체 삭제</button>
+              <button type="submit" name="action" value="deleteAll" class="btn btn-sm btn-danger"
+                      onclick="return confirm('재료 ${items.size()}개를 모두 삭제할까요?');">전체 삭제</button>
             </div>
           </div>
 

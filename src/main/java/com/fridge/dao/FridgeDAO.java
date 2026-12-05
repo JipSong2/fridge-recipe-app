@@ -77,11 +77,14 @@ public class FridgeDAO {
         throw new SQLException("Could not get the generated fridge_id.");
     }
 
+    
+    
     /**
      * Removes an ingredient of this member.
      *
-     * @return true if a row was deleted, false if there was no such ingredient for this member
-     *         (already deleted, or it belongs to somebody else)
+     * @return true if a row was deleted, 
+     * false if there was no such ingredient for this member
+     * (already deleted, or it belongs to somebody else)
      */
     public boolean delete(int userId, int fridgeId) throws SQLException {
         String sql = "DELETE FROM my_fridge WHERE fridge_id = ? AND user_id = ?";
@@ -93,6 +96,9 @@ public class FridgeDAO {
         }
     }
 
+    
+    
+    
     /**
      * Removes several ingredients of this member at once.
      * Ids that belong to somebody else (or do not exist) are simply not deleted.

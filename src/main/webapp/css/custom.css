@@ -144,3 +144,26 @@ body {
   border-top-right-radius: 0.9rem;
   background-color: var(--fr-yellow-light);
 }
+
+
+
+
+
+/* ===== Flash message as a fixed toast =====
+   Delete this whole block to show the 
+   message at the top of the page again. */
+.fr-flash {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1080;
+  width: 92vw;
+  max-width: 520px;
+  margin: 0;
+  box-shadow: 0 0.5rem 1.2rem rgba(0, 0, 0, 0.18);
+}
+
+
+
+

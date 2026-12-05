@@ -10,10 +10,12 @@ import java.util.List;
 import java.util.Set;
 
 import com.fridge.dao.FridgeDAO;
+import com.fridge.dao.RecipeDAO;
 import com.fridge.dto.FridgeItemDTO;
 import com.fridge.dto.UserDTO;
 import com.fridge.filter.AuthFilter;
 import com.fridge.util.FlashMessage;
+import com.fridge.util.IngredientMatcher;
 import com.fridge.util.ValidationUtil;
 
 import jakarta.servlet.ServletException;
@@ -45,6 +47,7 @@ public class FridgeServlet extends HttpServlet {
     private static final int MAX_SELECTED = 200;
 
     private final FridgeDAO fridgeDAO;
+    private final RecipeDAO recipeDAO;
 
     /** Used by Tomcat. */
     public FridgeServlet() {
@@ -53,7 +56,13 @@ public class FridgeServlet extends HttpServlet {
 
     /** Lets tests use another DAO (package-private on purpose). */
     FridgeServlet(FridgeDAO fridgeDAO) {
+        this(fridgeDAO, new RecipeDAO());
+    }
+
+    /** Lets tests use other DAOs (package-private on purpose). */
+    FridgeServlet(FridgeDAO fridgeDAO, RecipeDAO recipeDAO) {
         this.fridgeDAO = fridgeDAO;
+        this.recipeDAO = recipeDAO;
     }
 
     @Override
@@ -103,16 +112,17 @@ public class FridgeServlet extends HttpServlet {
     private void add(HttpServletRequest request, int userId) throws ServletException {
         // the only cleaning of fridge input: all spaces are removed (design 4.4)
         String name = ValidationUtil.normalizeIngredient(request.getParameter("name"));
-
         String error = ValidationUtil.checkIngredientName(name);
-        if (error != null) {
-            FlashMessage.error(request, error);
-            return;
-        }
-
+        if (error != null) { FlashMessage.error(request, error); return; }
         try {
             fridgeDAO.insert(userId, name);
-            FlashMessage.success(request, "'" + name + "'을(를) 냉장고에 넣었습니다.");
+            if (isUnknownIngredient(name)) {
+                // saved anyway, but the member is told that it will not be used for recommendations
+                FlashMessage.warning(request, "'" + name + "'을(를) 냉장고에 넣었습니다. 다만 레시피 재료 중 같은 이름을 "
+                        + "찾지 못해 추천에 반영되지 않을 수 있어요. 오타가 아닌지 확인해 주세요.");
+            } else {
+                FlashMessage.success(request, "'" + name + "'을(를) 냉장고에 넣었습니다.");
+            }
         } catch (SQLIntegrityConstraintViolationException e) {
             FlashMessage.warning(request, "'" + name + "'은(는) 이미 냉장고에 있습니다.");
         } catch (SQLException e) {
@@ -190,6 +200,29 @@ public class FridgeServlet extends HttpServlet {
     }
 
     // ------------------------------------------------------------------ helpers
+
+    /**
+     * True if no ingredient of the saved recipes matches this name (same rule as the recommendation).
+     * Returns false when the check cannot be done (no recipes synchronized yet, or a database error),
+     * so that a failing check never disturbs adding an ingredient.
+     */
+    private boolean isUnknownIngredient(String name) {
+        try {
+            List<String> known = recipeDAO.findDistinctIngredientNames();
+            if (known.isEmpty()) {
+                return false; // nothing synchronized yet: nothing to compare with
+            }
+            List<String> fridge = List.of(IngredientMatcher.canonical(name));
+            for (String recipeIngredient : known) {
+                if (IngredientMatcher.matchesAny(fridge, recipeIngredient)) {
+                    return false;
+                }
+            }
+            return true;
+        } catch (SQLException | RuntimeException e) {
+            return false;
+        }
+    }
 
     /** The id of the logged-in member (AuthFilter guarantees that there is one). */
     private static int currentUserId(HttpServletRequest request) {
